@@ -109,7 +109,7 @@
   <div>
     <p>
       Depending on your installation and naming the exact directory might be
-      diffrent from mine. You now need to locate and open the: <b
+      different from mine. You now need to locate and open the: <b
         >build.gradle</b
       > and open it.
     </p>
@@ -121,7 +121,7 @@
         implementation 'io.github.ga1actica:SwingSet:&lt;version&gt;'</b
       >
       inside <b>dependencies &#123; ... &#125;</b>. <br />
-      You can find diffrent versions of the library at:
+      You can find different versions of the library at:
       <a href="https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet"
         >https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet</a
       >
@@ -132,7 +132,7 @@
       In the same file you will also need to change to <b
         >JavaLanguageVersion.of(25)</b
       >
-      instead of <b>JavaLanguageVersion.of(21)</b> since the minimum requiered java
+      instead of <b>JavaLanguageVersion.of(21)</b> since the minimum required java
       version is Java 25
     </p>
     <br />
@@ -143,14 +143,14 @@
       <b>Ctrl + Shift + P</b>
       and write <b>Java: Clean</b> and choose the option
       <b>&gt; Java: Clean Java Language Server Workspace</b>. <br />
-      Then just press <b>Reload and delete</b> to remove old chaced files and reload
+      Then just press <b>Reload and delete</b> to remove old cached files and reload
       the project.
     </p>
     <img src={Java_Language_Server} alt="[Java language server]" />
     <br />
 
     <p style="padding-bottom: 15rem;">
-      Aaannnndddddd... now you are (hopefully) done ! You should now be able to
+      Aaannnndddddd... you are now (hopefully) done! You should now be able to
       use the game engine to your hearts desire. Good luck!
     </p>
   </div>
