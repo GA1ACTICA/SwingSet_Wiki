@@ -17,4 +17,10 @@ export default defineConfig({
       adapter: adapter(),
     }),
   ],
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 300,
+    },
+  },
 });

@@ -7,6 +7,6 @@
 <style>
   iframe {
     width: 100vw;
-    height: 100%;
+    height: calc(100vh - var(--header-height));
   }
 </style>

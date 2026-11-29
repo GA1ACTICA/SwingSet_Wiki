@@ -3,6 +3,9 @@
   import VSC_Extension_List from "$lib/assets/setup-and-installation/VSC-extension-list.png";
   import VSC_Create_Project from "$lib/assets/setup-and-installation/VSC-create-project.png";
   import VSC_Choose_Build_Tool from "$lib/assets/setup-and-installation/VSC-choose-build-tool.png";
+  import Java_Language_Server from "$lib/assets/setup-and-installation/Java-language-server.png";
+
+  import Markdown from "$lib/Markdown.svelte";
 </script>
 
 <h1>Setup and Installation</h1>
@@ -100,25 +103,83 @@
 <br />
 
 <h2>3. Importing SwingSet Engine</h2>
+<br />
+
+<section>
+  <div>
+    <p>
+      Depending on your installation and naming the exact directory might be
+      diffrent from mine. You now need to locate and open the: <b
+        >build.gradle</b
+      > and open it.
+    </p>
+
+    <Markdown file="wiki/setup-and-installation/build-gradle.md" />
+
+    <p>
+      When you have found this file you simply add: <b>
+        implementation 'io.github.ga1actica:SwingSet:&lt;version&gt;'</b
+      >
+      inside <b>dependencies &#123; ... &#125;</b>. <br />
+      You can find diffrent versions of the library at:
+      <a href="https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet"
+        >https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet</a
+      >
+    </p>
+    <br />
+
+    <p>
+      In the same file you will also need to change to <b
+        >JavaLanguageVersion.of(25)</b
+      >
+      instead of <b>JavaLanguageVersion.of(21)</b> since the minimum requiered java
+      version is Java 25
+    </p>
+    <br />
+
+    <p>
+      Lastly you may need to clean the java language server workspace to
+      actually load and start downloading the engine. <br /> To do this press
+      <b>Ctrl + Shift + P</b>
+      and write <b>Java: Clean</b> and choose the option
+      <b>&gt; Java: Clean Java Language Server Workspace</b>. <br />
+      Then just press <b>Reload and delete</b> to remove old chaced files and reload
+      the project.
+    </p>
+    <img src={Java_Language_Server} alt="[Java language server]" />
+    <br />
+
+    <p style="padding-bottom: 15rem;">
+      Aaannnndddddd... now you are (hopefully) done ! You should now be able to
+      use the game engine to your hearts desire. Good luck!
+    </p>
+  </div>
+</section>
 
 <style>
   section {
     display: flex;
-    height: 25rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    height: auto;
+    min-height: 25rem;
   }
 
-  section * {
-    flex: 1;
+  section > * {
+    flex: 1 1 300px;
+    min-width: 0;
   }
 
   img {
+    display: block;
     border-radius: 1rem;
     max-width: 100%;
-    max-height: 100%;
+    max-height: 25rem;
     width: auto;
     height: auto;
     object-fit: contain;
     border: 0.1rem solid aliceblue;
-    margin: 0.5rem;
+    margin: 1rem;
   }
 </style>

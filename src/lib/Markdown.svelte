@@ -2,12 +2,7 @@
   import Exmarkdown from "svelte-exmarkdown";
   import type { Plugin } from "svelte-exmarkdown";
 
-  import rehypeShikiFromHighlighter from "@shikijs/rehype/core";
-  import { createHighlighterCoreSync } from "shiki/core";
-  import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
-
-  import java from "shiki/langs/java.mjs";
-  import theme from "shiki/themes/catppuccin-mocha.mjs";
+  import { shikiPlugin } from "$lib/shiki";
 
   const files = import.meta.glob("/src/**/*.md", {
     query: "?raw",
@@ -29,34 +24,18 @@
     // Normalize path separators
     path = path.replace(/\\/g, "/").replace(/\/+/g, "/");
 
-    console.log(path);
-
     return files[path];
   }
 
   // svelte-ignore state_referenced_locally
-  const markdown = getMarkdown(file);
-
-  const highlighter = createHighlighterCoreSync({
-    themes: [theme],
-    langs: [java],
-    engine: createJavaScriptRegexEngine(),
-  });
-
-  const shikiPlugin = {
-    rehypePlugin: [
-      rehypeShikiFromHighlighter,
-      highlighter,
-      { theme: "catppuccin-mocha" },
-    ],
-  } satisfies Plugin;
+  const markdown = $derived(getMarkdown(file));
 </script>
 
 <div class="markdownContainer">
-  {#if markdown}
+  {#if markdown !== undefined}
     <Exmarkdown md={markdown} plugins={[shikiPlugin]} />
   {:else}
-    <p>Markdown file not found: {markdown}</p>
+    <p>Markdown file not found: {file}</p>
   {/if}
 </div>
 
@@ -88,8 +67,6 @@
 
   .markdownContainer {
     background: var(--background-color);
-    margin: 5rem;
-    margin-top: 0;
     border-radius: 1rem;
     padding: 8px;
   }
@@ -98,6 +75,9 @@
     max-height: 50vh;
     width: min-content;
     max-width: 50vw;
+
+    margin-top: 1rem;
+    margin-bottom: 1rem;
 
     overflow: auto;
     padding: 1rem;
