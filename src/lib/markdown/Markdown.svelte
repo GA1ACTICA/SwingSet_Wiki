@@ -111,6 +111,7 @@
 
   .markdownContainer :global(pre[class*="language-"]) {
     overflow-x: auto;
+    font-size: small !important;
   }
 
   .markdownContainer :global(.code-highlight) {

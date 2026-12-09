@@ -10,12 +10,18 @@ To create a new game, you need to extend the {Game} class and implement the abst
 public class MyGame extends Game {
     public MyGame() {
         super("My Game", true); // Title and resizable flag
+        // Or
+        super("My Game", true, "pathToConfig"); // Title, resizable flag and path to json config
     }
     
     @Override
     protected void init() {
         // Initialize your game components here
         // This is called after engine initialization
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Hello World");
     }
 }
 ```
@@ -52,13 +58,13 @@ The {Game} class provides access to several core components:
 
 ### Example Implementation
 ```java
-public class ExampleGame extends Game {
+public class MyGame extends Game {
 
     public static int highscore = 0;
     public EngineState state;
 
-    public ExampleGame() {
-        super("Example Game", true);
+    public MyGame() {
+        super("My triple-A game", true);
     }
     
     @Override
@@ -71,6 +77,10 @@ public class ExampleGame extends Game {
         onExit(() -> {
             System.out.println("Total highscore: " + ExampleGame.highscore);
         });
+    }
+
+    public static void main(String[] args) {
+        new MyGame();
     }
 }
 ```
