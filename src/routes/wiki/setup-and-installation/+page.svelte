@@ -5,7 +5,7 @@
   import VSC_Choose_Build_Tool from "$lib/assets/setup-and-installation/VSC-choose-build-tool.png";
   import Java_Language_Server from "$lib/assets/setup-and-installation/Java-language-server.png";
 
-  import Markdown from "$lib/Markdown.svelte";
+  import Markdown from "$lib/markdown/Markdown.svelte";
 </script>
 
 <h1>Setup and Installation</h1>
@@ -13,16 +13,18 @@
 
 <p>
   This part of the wiki will guide you through setting up a <a
-    href="https://gradle.org/">Gradle</a
-  > project in Visual studio code (VSC).
+    href="https://gradle.org/"
+  >
+    Gradle
+  </a> project in Visual studio code (VSC).
 </p>
 <br />
 
 <p>
   If you are using another code editor some parts of this guide won't be
-  applicable for you. Some extra resources for that step will be marked with a <b
-    >*</b
-  >. These will typically be link to external resources but can also be
+  applicable for you. Some extra resources for that step will be marked with a <b>
+    *
+  </b>. These will typically be link to external resources but can also be
   alternative solutions.
 </p>
 <br />
@@ -47,9 +49,9 @@
     <img src={VSC_Extension_Icon} alt="[VSC extension icon]" />
 
     <p>
-      After pressing on the icon or pressing the key combination <b
-        >Ctrl + Shift + X</b
-      >
+      After pressing on the icon or pressing the key combination <b>
+        Ctrl + Shift + X
+      </b>
       a menu with you installed extensions should show up. In that menu you search
       for
       <b>Java</b>. You should now see this:
@@ -87,7 +89,7 @@
   After installing the extension we need to create the java project. <br /> You
   do this by pressing <b>Ctrl + Shift + P </b>, then writing:
   <b>"Java: Create"</b>
-  and choosing the first option: <b>"&gt; Java: Create Java Project...""</b>
+  and choosing the first option: <b>"&gt; Java: Create Java Project..."</b>
 </p>
 <img src={VSC_Create_Project} alt="[VSC create project]" />
 <br />
@@ -109,29 +111,29 @@
   <div>
     <p>
       Depending on your installation and naming the exact directory might be
-      diffrent from mine. You now need to locate and open the: <b
-        >build.gradle</b
-      > and open it.
+      diffrent from mine. You now need to locate and open the: <b>
+        build.gradle
+      </b> and open it.
     </p>
 
     <Markdown file="wiki/setup-and-installation/build-gradle.md" />
 
     <p>
       When you have found this file you simply add: <b>
-        implementation 'io.github.ga1actica:SwingSet:&lt;version&gt;'</b
-      >
+        implementation 'io.github.ga1actica:SwingSet:&lt;version&gt;'
+      </b>
       inside <b>dependencies &#123; ... &#125;</b>. <br />
       You can find diffrent versions of the library at:
-      <a href="https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet"
-        >https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet</a
-      >
+      <a href="https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet">
+        https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet
+      </a>
     </p>
     <br />
 
     <p>
-      In the same file you will also need to change to <b
-        >JavaLanguageVersion.of(25)</b
-      >
+      In the same file you will also need to change to <b>
+        JavaLanguageVersion.of(25)
+      </b>
       instead of <b>JavaLanguageVersion.of(21)</b> since the minimum requiered java
       version is Java 25
     </p>
@@ -150,7 +152,7 @@
     <br />
 
     <p style="padding-bottom: 15rem;">
-      Aaannnndddddd... now you are (hopefully) done ! You should now be able to
+      Aaannnndddddd... now you are (hopefully) done! You should now be able to
       use the game engine to your hearts desire. Good luck!
     </p>
   </div>

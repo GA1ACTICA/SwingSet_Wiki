@@ -6,7 +6,7 @@
 
 plain text
 
-```java
+```java showLineNumbers
 
 System.out.println("test");
 s

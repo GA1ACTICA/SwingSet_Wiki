@@ -2,7 +2,10 @@
   import Exmarkdown from "svelte-exmarkdown";
   import type { Plugin } from "svelte-exmarkdown";
 
-  import { shikiPlugin } from "$lib/shiki";
+  import { svelteExpressionsPlugin } from "$lib/markdown/HighlightPlugin";
+
+  import rehypePrism from "rehype-prism-plus";
+  import "prism-themes/themes/prism-synthwave84.css";
 
   const files = import.meta.glob("/src/**/*.md", {
     query: "?raw",
@@ -19,6 +22,8 @@
       path = path.replace("$lib/", "/src/lib/");
     } else if (!path.startsWith("/")) {
       path = `/src/routes/${path}`;
+    } else {
+      return 'Error: Path started with "/" (Forbidden)';
     }
 
     // Normalize path separators
@@ -29,40 +34,57 @@
 
   // svelte-ignore state_referenced_locally
   const markdown = $derived(getMarkdown(file));
+
+  const plugins: Plugin[] = [
+    {
+      rehypePlugin: [
+        rehypePrism,
+        {
+          showLineNumbers: true,
+          ignoreMissing: true,
+        },
+      ],
+    },
+    svelteExpressionsPlugin,
+  ];
 </script>
 
 <div class="markdownContainer">
   {#if markdown !== undefined}
-    <Exmarkdown md={markdown} plugins={[shikiPlugin]} />
+    <Exmarkdown md={markdown} {plugins} />
   {:else}
     <p>Markdown file not found: {file}</p>
   {/if}
 </div>
 
 <style>
+  .markdownContainer :global(.svelte-expression-highlight) {
+    color: #c678dd;
+    background: rgba(198, 120, 221, 0.12);
+    border-radius: 4px;
+    padding: 1px 3px;
+    font-family: monospace;
+    font-weight: bold;
+  }
+
   .markdownContainer :global(p) {
     margin-block: 0 1rem;
   }
 
   .markdownContainer :global(h1) {
-    margin-block: 1.5rem 0.75rem;
-    font-size: xx-large;
+    margin-block: 1.5rem 0;
   }
 
   .markdownContainer :global(h2) {
-    margin-block: 1.25rem 0.625rem;
-    font-size: x-large;
+    margin-block: 1.25rem 0;
   }
 
   .markdownContainer :global(h3) {
-    margin-block: 1rem 0.5rem;
-    font-size: large;
+    margin-block: 1rem 0;
   }
 
-  .markdownContainer :global(pre) {
-    border-radius: 1rem;
-    overflow: auto;
-    padding: 1rem;
+  .markdownContainer :global(h4) {
+    margin-block: 0.75rem 0;
   }
 
   .markdownContainer {
@@ -79,6 +101,7 @@
     margin-top: 1rem;
     margin-bottom: 1rem;
 
+    border-radius: 1rem;
     overflow: auto;
     padding: 1rem;
 
@@ -86,22 +109,31 @@
     scrollbar-color: #aaa transparent;
   }
 
-  .markdownContainer :global(pre)::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+  .markdownContainer :global(pre[class*="language-"]) {
+    overflow-x: auto;
   }
 
-  .markdownContainer :global(pre)::-webkit-scrollbar-track {
-    border-radius: 1rem;
-    background: transparent;
+  .markdownContainer :global(.code-highlight) {
+    float: left;
+    min-width: 100%;
   }
 
-  .markdownContainer :global(pre)::-webkit-scrollbar-thumb {
-    border-radius: 1rem;
-    background: #888;
+  .markdownContainer :global(.code-line) {
+    display: block;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: -16px;
+    margin-right: -16px;
   }
 
-  .markdownContainer :global(pre)::-webkit-scrollbar-thumb:hover {
-    background: #666;
+  .markdownContainer :global(.line-number::before) {
+    display: inline-block;
+    width: 2rem;
+    text-align: right;
+    margin-right: 16px;
+    margin-left: -8px;
+    color: #888;
+    content: attr(line);
+    user-select: none;
   }
 </style>
