@@ -1,5 +1,5 @@
 import type { Plugin } from 'svelte-exmarkdown';
-import type { Element, Root, Text } from 'hast';
+import type { Root } from 'hast';
 
 function rehypeSvelteExpressions() {
     return (tree: Root) => {

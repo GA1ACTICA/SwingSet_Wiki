@@ -2,7 +2,8 @@
   import Exmarkdown from "svelte-exmarkdown";
   import type { Plugin } from "svelte-exmarkdown";
 
-  import { svelteExpressionsPlugin } from "$lib/markdown/HighlightPlugin";
+  import { svelteExpressionsPlugin } from "$lib/markdown/ExpressionHighlightPlugin";
+  import { svelteCustomEscapePlugin } from "$lib/markdown/NewLinePlugin";
 
   import rehypePrism from "rehype-prism-plus";
   import "prism-themes/themes/prism-synthwave84.css";
@@ -46,6 +47,7 @@
       ],
     },
     svelteExpressionsPlugin,
+    svelteCustomEscapePlugin,
   ];
 </script>
 
@@ -69,6 +71,8 @@
 
   .markdownContainer :global(p) {
     margin-block: 0 1rem;
+    white-space: pre-wrap;
+    tab-size: 4;
   }
 
   .markdownContainer :global(h1) {

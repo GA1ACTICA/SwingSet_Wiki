@@ -1,6 +1,6 @@
 # Creating your game
 
-This guide explains how to properly extend the {Game.java} class and how to access the engines different components.
+This guide explains how to properly extend the {Game} class and how to access the engines different components.
 
 ### Basic Setup
 

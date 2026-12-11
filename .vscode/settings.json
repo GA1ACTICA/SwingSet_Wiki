@@ -1,9 +1,16 @@
 {
   "cSpell.enabled": true,
   "cSpell.words": [
+    "actica",
     "Exmarkdown",
+    "Gson",
     "highscore",
+    "hotspot",
     "println",
-    "shiki"
+    "shiki",
+    "synthwave"
+  ],
+  "conventionalCommits.scopes": [
+    "fix"
   ]
 }

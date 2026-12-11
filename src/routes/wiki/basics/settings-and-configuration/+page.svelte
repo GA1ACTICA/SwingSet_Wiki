@@ -1,1 +1,7 @@
-<h1>Settings and configuration</h1>
+<script>
+    import Markdown from "$lib/markdown/Markdown.svelte";
+</script>
+
+<Markdown
+    file="wiki/basics/settings-and-configuration/settings-and-configuration.md"
+/>

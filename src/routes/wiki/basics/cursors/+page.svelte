@@ -3,4 +3,4 @@
     import Markdowns from "$lib/markdown/Markdown.svelte";
 </script>
 
-<Markdown file="wiki/basics/cursors/test.md" />
+<Markdown file="wiki/basics/cursors/cursors.md" />
