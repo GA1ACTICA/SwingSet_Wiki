@@ -1,5 +1,5 @@
 <script>
-  import Markdown from "$lib/Markdown.svelte";
+  import Markdown from "$lib/markdown/Markdown.svelte";
 </script>
 
 <section>

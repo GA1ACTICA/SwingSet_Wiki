@@ -17,8 +17,8 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
-		"@shikijs/rehype": "^4.5.0",
-		"shiki": "^4.5.0",
+		"prism-themes": "^1.9.0",
+		"rehype-prism-plus": "^2.0.2",
 		"svelte-exmarkdown": "^5.0.2"
 	}
 }
