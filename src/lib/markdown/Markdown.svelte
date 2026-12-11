@@ -37,6 +37,8 @@
   const markdown = $derived(getMarkdown(file));
 
   const plugins: Plugin[] = [
+    svelteCustomEscapePlugin,
+    svelteExpressionsPlugin,
     {
       rehypePlugin: [
         rehypePrism,
@@ -46,8 +48,6 @@
         },
       ],
     },
-    svelteExpressionsPlugin,
-    svelteCustomEscapePlugin,
   ];
 </script>
 
@@ -70,9 +70,12 @@
   }
 
   .markdownContainer :global(p) {
-    margin-block: 0 1rem;
     white-space: pre-wrap;
     tab-size: 4;
+  }
+
+  .markdownContainer :global(p) {
+    margin-block: 0 1rem;
   }
 
   .markdownContainer :global(h1) {

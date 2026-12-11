@@ -20,7 +20,10 @@ function customEscapePlugin() {
                 for (const part of parts) {
                     if (part === '\\n') {
                         result.push({
-                            type: 'break'
+                            type: 'element',
+                            tagName: 'br',
+                            properties: {},
+                            children: []
                         });
                     } else if (part === '\\tab') {
                         result.push({

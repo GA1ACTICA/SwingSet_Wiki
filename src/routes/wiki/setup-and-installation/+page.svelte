@@ -111,7 +111,7 @@
   <div>
     <p>
       Depending on your installation and naming the exact directory might be
-      diffrent from mine. You now need to locate and open the: <b>
+      different from mine. You now need to locate and open the: <b>
         build.gradle
       </b> and open it.
     </p>
@@ -123,7 +123,7 @@
         implementation 'io.github.ga1actica:SwingSet:&lt;version&gt;'
       </b>
       inside <b>dependencies &#123; ... &#125;</b>. <br />
-      You can find diffrent versions of the library at:
+      You can find different versions of the library at:
       <a href="https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet">
         https://mvnrepository.com/artifact/io.github.ga1actica/SwingSet
       </a>
@@ -134,7 +134,7 @@
       In the same file you will also need to change to <b>
         JavaLanguageVersion.of(25)
       </b>
-      instead of <b>JavaLanguageVersion.of(21)</b> since the minimum requiered java
+      instead of <b>JavaLanguageVersion.of(21)</b> since the minimum required java
       version is Java 25
     </p>
     <br />
